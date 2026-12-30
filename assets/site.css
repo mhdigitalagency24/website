@@ -319,3 +319,4 @@ dialog .row{justify-content:center;padding:14px}
 /* narrow tiles on small laptops: the longest names keep their full width */
 @media(min-width:1001px) and (max-width:1300px){.deck .cell:not(.wide):not(.all) .t{font-size:12.5px;padding-inline:2px}.deck .cell:not(.wide):not(.all){padding-inline:5px}}
 .cars{margin-top:0}.deck .all .h3{font-size:clamp(15px,1.35vw,20px);overflow-wrap:anywhere}dd a,.where button{padding-block:2px}dd a{display:inline-block;min-height:26px}
+.cell.all{padding:20px}@media(max-width:1000px){.deck .cell.all.fill{grid-column:auto;min-height:0;padding:16px}.all.fill .arrow{align-self:flex-end}}
