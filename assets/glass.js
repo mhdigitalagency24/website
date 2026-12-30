@@ -95,7 +95,7 @@
   const draw = t => {
     size(); if (!W) return;
     const cy = Math.cos(ry), sy = Math.sin(ry), c = Math.cos(rx), s = Math.sin(rx), R = new Float32Array([cy, sy * s, -sy * c, 0, c, s, sy, -cy * s, cy * c]);
-    const asp = W / HH, zoom = 4.0, S = [zoom / asp, zoom, still ? 0 : Math.sin(t / 1500) * .025];
+    const asp = W / HH, zoom = Math.min(4, asp * 4), S = [zoom / asp, zoom, still ? 0 : Math.sin(t / 1500) * .025];
     if (back && back.width) { const b = cv.getBoundingClientRect(), k = back.width / innerWidth; cx.fillStyle = '#150220'; cx.fillRect(0, 0, copy.width, copy.height); cx.drawImage(back, b.left * k, b.top * k, b.width * k, b.height * k, 0, 0, copy.width, copy.height); }
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.bindTexture(gl.TEXTURE_2D, behind); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, copy);
     gl.viewport(0, 0, W, HH); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);

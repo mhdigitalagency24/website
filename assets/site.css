@@ -3,6 +3,8 @@
 @font-face{font-family:Akira;src:url(fonts/akira.otf);font-display:swap}
 @font-face{font-family:Lemon;src:url(fonts/lemonmilk-light.otf);font-weight:300;font-display:swap}
 @font-face{font-family:Lemon;src:url(fonts/lemonmilk-bold.otf);font-weight:700;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-ext.woff2) format('woff2');font-weight:400 600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:Kavorie;src:url(fonts/kavorie.otf);font-display:swap}
 @property --c{syntax:'<number>';inherits:true;initial-value:0}
 @property --n{syntax:'<integer>';inherits:true;initial-value:0}
@@ -30,18 +32,21 @@ button,input,textarea{font:inherit;color:inherit}
 .skip{position:fixed;inset-inline-start:12px;top:-80px;z-index:60;background:#fff;color:var(--ink);padding:12px 18px;border-radius:var(--r2)}.skip:focus{top:12px}
 .wrap{padding-inline:var(--pad)}
 .sec{padding-block:var(--gap)}
-.small{font:300 12px/1.5 var(--small);text-transform:uppercase}
+.small{font:300 13px/1.5 var(--small);text-transform:uppercase}
 /* the name is always Lemon Milk Bold, DIGITAL smaller than MH */
 .mh{font-family:Lemon,"Century Gothic",sans-serif;font-weight:700;text-transform:uppercase;white-space:nowrap;font-size:.92em;letter-spacing:0;display:inline-block;line-height:1}
-.mh i{font-style:normal;font-size:.8em}
+.mh i{font-style:normal;font-size:.8em}.small .mh{font-size:1em}.small .mh i{font-size:.95em}
 .sign{font-family:Kavorie,serif;font-weight:400;text-transform:none;line-height:1}
 .lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5;max-width:38em;color:var(--pale)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:4px 20px;border:1px solid #fff;border-radius:99px;background:#fff;color:var(--ink);font:700 12px/1.25 var(--small);text-align:center;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
 .btn:hover{background:var(--pink);border-color:var(--pink);color:var(--ink)}
-.btn.line{background:#15022080;color:#fff}.btn.line:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.line{background:#150220d9;color:#fff}.btn.line:hover{background:#fff;border-color:#fff;color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 48px;margin-bottom:clamp(20px,2.4vw,32px)}
-.head p{max-width:27em;color:var(--lilac)}
+.head p{max-width:27em;color:var(--pale)}
+/* words that sit straight on the crystals keep a dark edge, so the light never washes them out */
+.under p,.head p,.trust li,.also,.steps p,.intro p,.world .lead,.svc .lead,.page .lead{text-shadow:0 0 2px #150220,0 0 10px #150220,0 0 18px #150220}
+.h3{font:700 var(--h3)/1.1 var(--title);text-transform:uppercase}
 
 /* purple crystals behind everything; the light follows the pointer (site.js) */
 #crystal{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -121,7 +126,7 @@ button,input,textarea{font:inherit;color:inherit}
 .cell:hover .pic>*,.cell:focus-visible .pic>*{transform:scale(1.06)}
 .cell:hover{background:var(--purple);border-color:var(--bright)}
 .cell .t{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 7px 6px;font:700 14px/1.25 var(--small);text-transform:uppercase}
-.cell .t span:last-child:not(:first-child){flex:none;font-weight:300;font-size:.8em;color:var(--lilac);white-space:nowrap}
+.cell .t span:last-child:not(:first-child){flex:none;font-weight:300;font-size:.88em;color:var(--lilac);white-space:nowrap}
 .all{justify-content:space-between;padding:22px;background:linear-gradient(var(--e1),var(--e2));min-height:200px;grid-column:span 2}.more{margin-top:20px;text-align:center}.all:hover{background:var(--pink);color:var(--ink)}
 .all svg{width:56px;align-self:flex-end}
 .arrow{transform:scaleX(var(--flip))}
@@ -142,7 +147,7 @@ button,input,textarea{font:inherit;color:inherit}
 .film{position:relative;background:#000;border-radius:var(--r1);overflow:hidden}
 .film video{width:100%}
 .film .ctl{position:absolute;inset-inline-end:12px;bottom:12px;display:flex;gap:8px}
-.film button{min-height:40px;padding:0 14px;border:0;border-radius:99px;background:#150220e6;font:300 11px/1 var(--small);text-transform:uppercase;cursor:pointer}.film button:hover{background:var(--pink);color:var(--ink)}
+.film button{min-height:40px;padding:0 14px;border:0;border-radius:99px;background:#150220e6;font:300 12.5px/1 var(--small);text-transform:uppercase;cursor:pointer}.film button:hover{background:var(--pink);color:var(--ink)}
 figcaption{padding-top:12px}
 .films .side{display:grid;gap:26px}
 .films .row{margin-top:18px}
@@ -268,7 +273,7 @@ dialog .row{justify-content:center;padding:14px}
   :root{--h1:min(8.6vw,7vh)}:root:lang(fr),:root:lang(es){--h1:min(9vw,7.4vh)}
   .hero{padding:74px 14px 82px}.crystal{width:100%}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid{gap:9px}.cell{padding:6px}.cell .t{display:block;padding:9px 5px 5px;font-size:13px}.cell .t span{display:block}.cell .t span:last-child:not(:first-child){margin-top:3px;font-size:11px}
+  .grid{gap:9px}.cell{padding:6px}.cell .t{display:block;padding:9px 5px 5px;font-size:13px}.cell .t span{display:block}.cell .t span:last-child:not(:first-child){margin-top:3px;font-size:12.5px}
   .grid .all{grid-column:1/-1;min-height:130px}
   .next h2{font-size:19px}.break{gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}.break video{border-radius:14px}.break video:nth-child(n+4){display:none}.break video:nth-child(even){margin-top:18px}
   .reels{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
@@ -308,3 +313,9 @@ dialog .row{justify-content:center;padding:14px}
 .others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(20px,2.4vw,32px) 0 24px}.others a{display:flex;justify-content:space-between;align-items:center;gap:14px;height:100%;padding:20px 22px;background:#150220d9;border:1px solid var(--line);border-radius:20px;text-decoration:none;font:700 clamp(15px,1.25vw,18px)/1.25 var(--small);text-transform:uppercase}.others svg{width:24px;flex:none}.others a:hover{background:var(--pink);color:var(--ink)}
 .panel .go{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0}.panel .go a{padding:6px 0;font:700 13px/1.3 var(--small);text-transform:uppercase;text-underline-offset:4px}
 @media(max-width:1000px){.gets,.others{grid-template-columns:minmax(0,1fr)}.gets li,.gets li:nth-child(n+4),.gets.three li{grid-column:auto}}
+/* services inside the menu */
+.drop .sub{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #8321cc55}.drop .sub a{min-height:46px;border-top:0;padding:8px 12px 8px 20px;font-size:12.5px;color:var(--lilac)}.drop .sub li:nth-child(even) a{padding-inline-start:8px}.drop .sub a:hover{color:var(--ink)}.drop .sub [aria-current]{color:var(--pink)}
+.nav.open{max-height:calc(100svh - 28px);overflow-y:auto}
+/* narrow tiles on small laptops: the longest names keep their full width */
+@media(min-width:1001px) and (max-width:1300px){.deck .cell:not(.wide):not(.all) .t{font-size:12.5px;padding-inline:2px}.deck .cell:not(.wide):not(.all){padding-inline:5px}}
+.cars{margin-top:0}.deck .all .h3{font-size:clamp(15px,1.35vw,20px);overflow-wrap:anywhere}dd a,.where button{padding-block:2px}dd a{display:inline-block;min-height:26px}
