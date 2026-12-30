@@ -197,6 +197,10 @@
     new IntersectionObserver(([e]) => $('.wa').classList.toggle('off', e.isIntersecting)).observe($('#contact'));
   }
 
+  // Map: nothing is asked from Google before the tap
+  const mapb = $('.mapbox');
+  if (mapb) $('button', mapb).onclick = () => { const f = document.createElement('iframe'); f.src = mapb.dataset.src; f.title = mapb.dataset.name; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; mapb.replaceChildren(f); mapb.classList.add('on'); f.focus(); };
+
   // Cookie message. Google Analytics loads only after OK, and only on the real address.
   const store = { get: () => { try { return localStorage.mhck; } catch { return ''; } }, set: v => { try { localStorage.mhck = v; } catch {} } };
   let counting = false;
@@ -223,7 +227,7 @@
   // Counts contact clicks by type only: never the link, the name or the message
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href]'); if (!a || !counting) return;
-    const kind = a.href.startsWith('https://wa.me/') ? 'whatsapp' : a.href.startsWith('mailto:') ? 'email' : a.href.startsWith('https://www.instagram.com/') ? 'instagram' : '';
+    const kind = a.href.startsWith('https://wa.me/') ? 'whatsapp' : a.href.startsWith('mailto:') ? 'email' : a.href.startsWith('https://www.instagram.com/') ? 'instagram' : a.href.startsWith('https://www.google.com/maps/dir/') ? 'directions' : '';
     if (kind) gtag('event', 'contact_click', { method: kind });
   });
 })();
