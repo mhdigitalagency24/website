@@ -298,3 +298,5 @@ dialog .row{justify-content:center;padding:14px}
 @media(max-width:700px){dd a[href^=mailto]{font-size:min(16px,3.7vw);white-space:nowrap}[dir=rtl] dd a[href^=mailto]{font-size:min(14px,3.3vw);letter-spacing:-.02em}}
 .more-about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px 64px;border:1px solid var(--line);border-radius:var(--rb);background:#150220d9;padding:clamp(22px,2.6vw,34px) 28px;margin-bottom:24px}.more-about h2{font-size:clamp(19px,1.8vw,27px);line-height:1.15}.more-about p{color:var(--pale);max-width:42em}@media(max-width:1000px){.more-about{grid-template-columns:minmax(0,1fr)}}
 :lang(ar) .more-about h2{line-height:1.4}
+.ck{position:fixed;z-index:45;inset-inline-start:18px;bottom:18px;width:min(360px,calc(100vw - 36px));padding:18px 20px;background:#150220f7;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px #0b0112b3}.ck p{font-size:15px;line-height:1.45;margin-bottom:14px}.ck .row{display:flex;gap:10px;flex-wrap:wrap}.ckopen{background:none;border:0;padding:8px 0;color:var(--lilac);text-decoration:underline;cursor:pointer}
+@media(max-width:700px){.ck{bottom:76px}}

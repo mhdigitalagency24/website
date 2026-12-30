@@ -196,4 +196,34 @@
     copy.onclick = async () => { try { await navigator.clipboard.writeText(write()); copy.textContent = T.copied; } catch { copy.textContent = T.select; } setTimeout(() => copy.textContent = was, 2400); };
     new IntersectionObserver(([e]) => $('.wa').classList.toggle('off', e.isIntersecting)).observe($('#contact'));
   }
+
+  // Cookie message. Google Analytics loads only after OK, and only on the real address.
+  const store = { get: () => { try { return localStorage.mhck; } catch { return ''; } }, set: v => { try { localStorage.mhck = v; } catch {} } };
+  let counting = false;
+  const count = () => {
+    if (counting || location.hostname !== 'mhdigital.on.ma') return; counting = true;
+    window['ga-disable-' + T.ga] = false;
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('set', { cookie_domain: location.hostname }); gtag('js', new Date()); gtag('config', T.ga, { cookie_domain: location.hostname, allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + T.ga; document.head.append(s);
+  };
+  const stop = () => {
+    window['ga-disable-' + T.ga] = true; counting = false;
+    document.cookie.split('; ').map(c => c.split('=')[0]).filter(n => n.startsWith('_ga')).forEach(n => ['', ';domain=' + location.hostname, ';domain=.' + location.hostname].forEach(d => document.cookie = n + '=;max-age=0;path=/' + d));
+  };
+  const ask = () => {
+    if ($('.ck')) return;
+    const box = document.createElement('section'), p = document.createElement('p'), row = document.createElement('div');
+    box.className = 'ck'; box.setAttribute('aria-label', T.ckT); p.textContent = T.ck; row.className = 'row';
+    [['y', T.ckY, 'btn', count], ['n', T.ckN, 'btn line', stop]].forEach(([v, name, cls, act]) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = name; b.onclick = () => { store.set(v); act(); box.remove(); }; row.append(b); });
+    box.append(p, row); document.body.append(box); return box;
+  };
+  $('.ckopen').onclick = () => ask()?.querySelector('button').focus();
+  if (store.get() === 'y') count(); else if (store.get() !== 'n') setTimeout(ask, root.classList.contains('load') ? 3600 : 600);
+  // Counts contact clicks by type only: never the link, the name or the message
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a || !counting) return;
+    const kind = a.href.startsWith('https://wa.me/') ? 'whatsapp' : a.href.startsWith('mailto:') ? 'email' : a.href.startsWith('https://www.instagram.com/') ? 'instagram' : '';
+    if (kind) gtag('event', 'contact_click', { method: kind });
+  });
 })();
